@@ -41,7 +41,6 @@
             min-height: 100vh;
         }
 
-        /* Loading Screen */
         .loading-screen {
             position: fixed;
             top: 0;
@@ -83,7 +82,6 @@
             font-weight: 600;
         }
 
-        /* Login Screen */
         .login-container {
             display: none;
             min-height: 100vh;
@@ -184,7 +182,6 @@
             display: none;
         }
 
-        /* Dashboard */
         .dashboard {
             display: none;
             max-width: 1600px;
@@ -192,7 +189,6 @@
             padding: 30px 24px;
         }
 
-        /* Header */
         .header {
             background: var(--card-bg);
             border: 1px solid var(--border);
@@ -249,7 +245,6 @@
             color: white;
         }
 
-        /* Legend */
         .legend {
             display: flex;
             gap: 20px;
@@ -280,7 +275,6 @@
         .legend-dot.premium { background: var(--premium); }
         .legend-dot.disabled { background: var(--disabled); }
 
-        /* Control Panel */
         .control-panel {
             background: var(--card-bg);
             border: 1px solid var(--border);
@@ -359,7 +353,6 @@
             transform: none;
         }
 
-        /* Section */
         .control-section {
             margin-bottom: 40px;
         }
@@ -375,11 +368,6 @@
             border-radius: 12px;
         }
 
-        .section-header.referral-header {
-            background: rgba(0, 188, 212, 0.05);
-            border-left: 4px solid var(--referral);
-        }
-
         .section-title {
             font-size: 20px;
             color: var(--gold);
@@ -387,10 +375,6 @@
             display: flex;
             align-items: center;
             gap: 12px;
-        }
-
-        .section-title.referral-title {
-            color: var(--referral);
         }
 
         .section-title i {
@@ -403,14 +387,12 @@
             margin-top: 4px;
         }
 
-        /* Feature Grid */
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
             gap: 20px;
         }
 
-        /* Feature Card */
         .feature-card {
             background: var(--dark-bg);
             border: 2px solid var(--border);
@@ -474,7 +456,6 @@
             line-height: 1.5;
         }
 
-        /* Access Mode Selector */
         .access-selector {
             margin-top: 20px;
         }
@@ -539,7 +520,6 @@
             color: white;
         }
 
-        /* Ad Settings (shown when AD mode selected) */
         .ad-settings {
             display: none;
             margin-top: 16px;
@@ -567,10 +547,6 @@
             display: flex;
             gap: 12px;
             margin-bottom: 12px;
-        }
-
-        .ad-settings-row:last-child {
-            margin-bottom: 0;
         }
 
         .ad-input-group {
@@ -602,7 +578,6 @@
             border-color: var(--ad);
         }
 
-        /* Input Fields */
         .input-card {
             background: var(--dark-bg);
             border: 2px solid var(--border);
@@ -638,7 +613,6 @@
             box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
         }
 
-        /* Toggle */
         .toggle-card {
             background: var(--dark-bg);
             border: 2px solid var(--border);
@@ -662,7 +636,6 @@
             border-radius: 14px;
             cursor: pointer;
             transition: all 0.3s;
-            flex-shrink: 0;
         }
 
         .toggle-switch.active {
@@ -678,160 +651,18 @@
             background: white;
             border-radius: 50%;
             transition: all 0.3s;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         .toggle-switch.active .toggle-slider {
             transform: translateX(28px);
         }
 
-        /* Referral Stats Card */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .stat-card {
-            background: var(--dark-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .stat-card:hover {
-            border-color: var(--referral);
-            transform: translateY(-2px);
-        }
-
-        .stat-number {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--referral);
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 12px;
-            color: var(--text-grey);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Referral Table */
-        .referral-table-container {
-            background: var(--dark-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            margin-top: 20px;
-        }
-
-        .referral-table-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 24px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .referral-table-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-white);
-        }
-
-        .btn-refresh {
-            padding: 8px 16px;
-            background: rgba(0, 188, 212, 0.1);
-            border: 1px solid var(--referral);
-            border-radius: 8px;
-            color: var(--referral);
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .btn-refresh:hover {
-            background: var(--referral);
-            color: var(--black);
-        }
-
-        .referral-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .referral-table th {
-            background: var(--card-bg);
-            padding: 14px 20px;
-            text-align: left;
-            font-size: 12px;
-            color: var(--text-grey);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        .referral-table td {
-            padding: 14px 20px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-            color: var(--text-white);
-        }
-
-        .referral-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .referral-table tr:hover td {
-            background: rgba(0, 188, 212, 0.03);
-        }
-
-        .code-badge {
-            background: rgba(0, 188, 212, 0.1);
-            border: 1px solid var(--referral);
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-family: monospace;
-            font-size: 13px;
-            color: var(--referral);
-        }
-
-        .count-badge {
-            background: rgba(255, 215, 0, 0.1);
-            border: 1px solid var(--gold);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-grey);
-        }
-
-        .empty-state i {
-            font-size: 48px;
-            margin-bottom: 16px;
-            opacity: 0.3;
-        }
-
-        /* Divider */
         .divider {
             height: 1px;
             background: linear-gradient(90deg, transparent 0%, var(--border) 50%, transparent 100%);
             margin: 40px 0;
         }
 
-        /* Toast */
         .toast {
             position: fixed;
             top: 24px;
@@ -866,7 +697,6 @@
             background: linear-gradient(135deg, var(--error) 0%, #D50000 100%);
         }
 
-        /* Responsive */
         @media (max-width: 900px) {
             .header {
                 flex-direction: column;
@@ -907,26 +737,16 @@
                 flex-direction: column;
                 gap: 12px;
             }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .referral-table-container {
-                overflow-x: auto;
-            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Loading Screen -->
     <div class="loading-screen" id="loadingScreen">
         <div class="spinner"></div>
         <div class="loading-text">👑 QR Beep Pro Admin Loading...</div>
     </div>
 
-    <!-- Login Screen -->
     <div class="login-container" id="loginContainer">
         <div class="login-box">
             <div class="login-logo">
@@ -950,9 +770,7 @@
         </div>
     </div>
 
-    <!-- Dashboard -->
     <div class="dashboard" id="dashboard">
-        <!-- Header -->
         <div class="header">
             <div class="header-left">
                 <h1>👑 QR Beep Pro Admin</h1>
@@ -966,7 +784,6 @@
             </div>
         </div>
 
-        <!-- Legend -->
         <div class="legend">
             <div class="legend-item">
                 <div class="legend-dot free"></div>
@@ -986,7 +803,6 @@
             </div>
         </div>
 
-        <!-- Control Panel -->
         <div class="control-panel">
             <div class="panel-header">
                 <div>
@@ -1077,14 +893,14 @@
 
             <div class="divider"></div>
 
-            <!-- 🆕 APP SHARE & REFERRAL SETTINGS -->
+            <!-- SHARE / REFERRAL -->
             <div class="control-section">
-                <div class="section-header referral-header">
+                <div class="section-header">
                     <div>
-                        <h3 class="section-title referral-title">
-                            <i class="fas fa-share-alt"></i> App Share & Referral System
+                        <h3 class="section-title">
+                            <i class="fas fa-share-alt"></i> Share & Referral Controls
                         </h3>
-                        <p class="section-subtitle">App শেয়ার লিঙ্ক, রেফারেল সিস্টেম ও ট্রায়াল কন্ট্রোল</p>
+                        <p class="section-subtitle">App share link, referral and redeem settings</p>
                     </div>
                 </div>
                 <div class="feature-grid" id="shareReferralSettings"></div>
@@ -1092,18 +908,75 @@
 
             <div class="divider"></div>
 
-            <!-- 🆕 REFERRAL TRACKING -->
+            <!-- VIP USERS -->
             <div class="control-section">
-                <div class="section-header referral-header">
+                <div class="section-header">
                     <div>
-                        <h3 class="section-title referral-title">
-                            <i class="fas fa-users"></i> Referral Tracking
+                        <h3 class="section-title">
+                            <i class="fas fa-building"></i> VIP Enterprise Users
                         </h3>
-                        <p class="section-subtitle">কে কার code ব্যবহার করেছে — লাইভ ট্র্যাকিং</p>
+                        <p class="section-subtitle">VIP client add, manage, delete করুন</p>
                     </div>
                 </div>
-                <div id="referralStats" class="stats-grid"></div>
-                <div id="referralTable"></div>
+
+                <div class="feature-grid" id="vipManagementSettings">
+                    <div class="input-card" style="grid-column: 1 / -1;">
+                        <div class="feature-name">
+                            <i class="fas fa-user-plus"></i>
+                            Add New VIP User
+                        </div>
+                        <div class="feature-description" style="margin-bottom: 18px;">
+                            Enterprise client এর জন্য VIP access তৈরি করুন।
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+                            <input type="email" id="vipEmailInput" placeholder="client@company.com">
+                            <input type="text" id="vipPasswordInput" placeholder="License password">
+                            <input type="number" id="vipDeviceLimitInput" placeholder="Device limit" min="1" value="1">
+                            <input type="date" id="vipExpiryInput">
+                        </div>
+
+                        <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+                            <button class="btn-save" id="btnAddVip">
+                                <i class="fas fa-plus-circle"></i> Add VIP User
+                            </button>
+                            <button class="btn-save" id="btnRefreshVip" style="background: linear-gradient(135deg, var(--cyan) 0%, #0099cc 100%); color: var(--black);">
+                                <i class="fas fa-rotate"></i> Refresh VIP List
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-card" style="grid-column: 1 / -1;">
+                        <div class="feature-name">
+                            <i class="fas fa-users-cog"></i>
+                            Active VIP Users
+                        </div>
+                        <div class="feature-description" style="margin-bottom: 18px;">
+                            Existing VIP enterprise accounts list
+                        </div>
+
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border);">
+                                        <th style="text-align: left; padding: 12px; color: var(--gold); font-size: 13px;">Email</th>
+                                        <th style="text-align: left; padding: 12px; color: var(--gold); font-size: 13px;">Password</th>
+                                        <th style="text-align: left; padding: 12px; color: var(--gold); font-size: 13px;">Devices</th>
+                                        <th style="text-align: left; padding: 12px; color: var(--gold); font-size: 13px;">Expiry</th>
+                                        <th style="text-align: left; padding: 12px; color: var(--gold); font-size: 13px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vipUserTableBody">
+                                    <tr>
+                                        <td colspan="5" style="padding: 16px; color: var(--text-grey); text-align: center;">
+                                            No VIP users loaded yet
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="divider"></div>
@@ -1135,20 +1008,16 @@
                 </div>
                 <div class="feature-grid" id="noticeSettings"></div>
             </div>
-
         </div>
     </div>
 
-    <!-- Toast -->
     <div class="toast" id="toast"></div>
 
-    <!-- Firebase -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-        import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { getFirestore, doc, getDoc, setDoc, getDocs, collection, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
-        // Firebase Config
         const firebaseConfig = {
             apiKey: "AIzaSyB5LeWp-M_U-7E3r8oCStLE54_iy6-Pykc",
             authDomain: "qrbeep-87866.firebaseapp.com",
@@ -1164,12 +1033,7 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // ═══════════════════════════════════════════════════════════════
-        // FEATURE DEFINITIONS
-        // ═══════════════════════════════════════════════════════════════
-
         const FEATURES = {
-            // Ad Settings (input type)
             adSettings: [
                 { key: 'showAds', name: 'Enable Ads', icon: 'fa-ad', desc: 'Master switch for all ads', type: 'toggle' },
                 { key: 'adSoundMuted', name: 'Mute Ad Sound', icon: 'fa-volume-mute', desc: 'Mute all ad audio', type: 'toggle' },
@@ -1180,7 +1044,6 @@
                 { key: 'unityRewardedPlacement', name: 'Rewarded Placement', icon: 'fa-gift', desc: 'Rewarded ad placement ID', type: 'input', placeholder: 'Rewarded_Android' }
             ],
 
-            // Scanner Features (access type)
             scannerFeatures: [
                 { key: 'galleryScan', name: 'Gallery Scan', icon: 'fa-image', desc: 'Gallery থেকে QR scan করা', type: 'access' },
                 { key: 'paymentScanner', name: 'Payment Scanner', icon: 'fa-credit-card', desc: 'Payment QR special mode', type: 'access' },
@@ -1188,7 +1051,6 @@
                 { key: 'continuousScan', name: 'Continuous Scan', icon: 'fa-infinity', desc: 'Non-stop scanning mode', type: 'access' }
             ],
 
-            // Generator Features (access type)
             generatorFeatures: [
                 { key: 'genWifi', name: 'WiFi QR', icon: 'fa-wifi', desc: 'WiFi connection QR তৈরি', type: 'access' },
                 { key: 'genVcard', name: 'vCard QR', icon: 'fa-address-card', desc: 'Contact card QR', type: 'access' },
@@ -1205,7 +1067,6 @@
                 { key: 'genSpotify', name: 'Spotify QR', icon: 'fa-spotify', desc: 'Spotify song/playlist QR', type: 'access' }
             ],
 
-            // Premium Features (access type)
             premiumFeatures: [
                 { key: 'vault', name: 'Secure Vault', icon: 'fa-vault', desc: 'Encrypted private storage', type: 'access' },
                 { key: 'customLogo', name: 'Custom Logo', icon: 'fa-stamp', desc: 'QR এ custom logo যোগ', type: 'access' },
@@ -1217,51 +1078,42 @@
                 { key: 'analytics', name: 'Scan Analytics', icon: 'fa-chart-line', desc: 'Detailed scan statistics', type: 'access' }
             ],
 
-            // Pricing Settings (input type)
             pricingSettings: [
                 { key: 'weeklyPrice', name: 'Weekly Price', icon: 'fa-calendar-week', desc: 'সাপ্তাহিক subscription price', type: 'input', placeholder: '$1.99' },
                 { key: 'monthlyPrice', name: 'Monthly Price', icon: 'fa-calendar-alt', desc: 'মাসিক subscription price', type: 'input', placeholder: '$4.99' },
                 { key: 'yearlyPrice', name: 'Yearly Price', icon: 'fa-calendar', desc: 'বার্ষিক subscription price', type: 'input', placeholder: '$29.99' },
                 { key: 'isDiscountActive', name: 'Show Discount', icon: 'fa-tag', desc: 'Discount badge দেখাবে', type: 'toggle' },
-                { key: 'discountText', name: 'Discount Text', icon: 'fa-percent', desc: 'Discount message (e.g. 50% OFF)', type: 'input', placeholder: '50% OFF - Limited Time!' }
+                { key: 'discountText', name: 'Discount Text', icon: 'fa-percent', desc: 'Discount message', type: 'input', placeholder: '50% OFF - Limited Time!' }
             ],
 
-            // 🆕 Share & Referral Settings
             shareReferralSettings: [
                 { key: 'appShareLink', name: 'App Share Link', icon: 'fa-link', desc: 'App share করলে কোন link যাবে', type: 'input', placeholder: 'https://play.google.com/store/apps/details?id=com.qr.beep.qrbeep' },
-                { key: 'appShareMessage', name: 'Share Message (Optional)', icon: 'fa-comment-dots', desc: 'Custom share message — খালি থাকলে default', type: 'input', placeholder: 'Download QR Beep Pro - The best scanner!' },
-                { key: 'referralEnabled', name: 'Referral System ON/OFF', icon: 'fa-user-plus', desc: 'রেফারেল code share ও reward সিস্টেম', type: 'toggle' },
-                { key: 'referralTrialDays', name: 'Referral Trial Days', icon: 'fa-calendar-day', desc: 'রেফারেল শেয়ারে কতদিনের trial পাবে', type: 'input', placeholder: '3' },
-                { key: 'redeemEnabled', name: 'Redeem System ON/OFF', icon: 'fa-ticket-alt', desc: 'অন্যের code redeem করার সিস্টেম', type: 'toggle' },
-                { key: 'redeemTrialDays', name: 'Redeem Trial Days', icon: 'fa-calendar-check', desc: 'Code redeem করলে কতদিনের trial পাবে', type: 'input', placeholder: '3' },
-                { key: 'maxRedeemsPerCode', name: 'Max Redeems Per Code', icon: 'fa-users-cog', desc: 'একটা code সর্বোচ্চ কতজন ব্যবহার করতে পারবে (0 = unlimited)', type: 'input', placeholder: '0' }
+                { key: 'appShareMessage', name: 'Share Message', icon: 'fa-comment-dots', desc: 'Custom share message', type: 'input', placeholder: 'Download QR Beep Pro!' },
+                { key: 'referralEnabled', name: 'Referral System', icon: 'fa-user-plus', desc: 'রেফারেল code share system', type: 'toggle' },
+                { key: 'referralTrialDays', name: 'Referral Trial Days', icon: 'fa-calendar-day', desc: 'রেফারেলে কতদিন trial', type: 'input', placeholder: '3' },
+                { key: 'redeemEnabled', name: 'Redeem System', icon: 'fa-ticket-alt', desc: 'Code redeem system', type: 'toggle' },
+                { key: 'redeemTrialDays', name: 'Redeem Trial Days', icon: 'fa-calendar-check', desc: 'Redeem এ কতদিন trial', type: 'input', placeholder: '3' },
+                { key: 'maxRedeemsPerCode', name: 'Max Redeems Per Code', icon: 'fa-users-cog', desc: '0 = unlimited', type: 'input', placeholder: '0' }
             ],
 
-            // Global Controls (toggle/input type)
             globalControls: [
                 { key: 'forceUpdate', name: 'Force Update', icon: 'fa-sync-alt', desc: 'App update mandatory করুন', type: 'toggle' },
                 { key: 'maintenanceMode', name: 'Maintenance Mode', icon: 'fa-tools', desc: 'পুরো app বন্ধ রাখুন', type: 'toggle' },
                 { key: 'minAppVersion', name: 'Min App Version', icon: 'fa-code-branch', desc: 'Minimum required version', type: 'input', placeholder: '2.0.0' },
                 { key: 'privacyUrl', name: 'Privacy Policy URL', icon: 'fa-shield-alt', desc: 'Privacy policy page link', type: 'input', placeholder: 'https://vhir.com/privacy' },
-                { key: 'termsUrl', name: 'Terms URL', icon: 'fa-file-contract', desc: 'Terms of service link', type: 'input', placeholder: 'https://vhir.com/terms' }
+                { key: 'termsUrl', name: 'Terms URL', icon: 'fa-file-contract', desc: 'Terms link', type: 'input', placeholder: 'https://vhir.com/terms' }
             ],
 
-            // Notice Settings
             noticeSettings: [
                 { key: 'noticeActive', name: 'Show Notice', icon: 'fa-bell', desc: 'In-app popup দেখাবে', type: 'toggle' },
-                { key: 'noticeTitle', name: 'Notice Title', icon: 'fa-heading', desc: 'Popup এর title', type: 'input', placeholder: '🎉 New Update Available!' },
-                { key: 'noticeBody', name: 'Notice Message', icon: 'fa-align-left', desc: 'Popup এর main message', type: 'input', placeholder: 'Check out amazing new features!' },
-                { key: 'noticeLink', name: 'Notice Link', icon: 'fa-link', desc: 'Optional action button link', type: 'input', placeholder: 'https://...' },
+                { key: 'noticeTitle', name: 'Notice Title', icon: 'fa-heading', desc: 'Popup title', type: 'input', placeholder: '🎉 New Update Available!' },
+                { key: 'noticeBody', name: 'Notice Message', icon: 'fa-align-left', desc: 'Popup message', type: 'input', placeholder: 'Check out amazing new features!' },
+                { key: 'noticeLink', name: 'Notice Link', icon: 'fa-link', desc: 'Optional link', type: 'input', placeholder: 'https://...' },
                 { key: 'noticeBtnText', name: 'Button Text', icon: 'fa-mouse-pointer', desc: 'Action button text', type: 'input', placeholder: 'Learn More' }
             ]
         };
 
-        // ═══════════════════════════════════════════════════════════════
-        // DEFAULT CONFIG
-        // ═══════════════════════════════════════════════════════════════
-
         const DEFAULT_CONFIG = {
-            // Ad Settings
             showAds: true,
             adSoundMuted: false,
             adFrequency: 3,
@@ -1270,14 +1122,12 @@
             unityInterstitialPlacement: 'Interstitial_Android',
             unityRewardedPlacement: 'Rewarded_Android',
 
-            // Pricing
             weeklyPrice: '$1.99',
             monthlyPrice: '$4.99',
             yearlyPrice: '$29.99',
             isDiscountActive: false,
             discountText: '',
 
-            // 🆕 Share & Referral
             appShareLink: 'https://play.google.com/store/apps/details?id=com.qr.beep.qrbeep',
             appShareMessage: '',
             referralEnabled: true,
@@ -1286,19 +1136,20 @@
             redeemTrialDays: 3,
             maxRedeemsPerCode: 0,
 
-            // Global
             forceUpdate: false,
             maintenanceMode: false,
             minAppVersion: '1.0.0',
             privacyUrl: 'https://vhir.com/privacy',
             termsUrl: 'https://vhir.com/terms',
 
-            // Notice
             noticeActive: false,
             noticeTitle: '',
             noticeBody: '',
             noticeLink: '',
-            noticeBtnText: 'Learn More'
+            noticeBtnText: 'Learn More',
+
+            configVersion: 1,
+            updatedAt: null
         };
 
         const DEFAULT_ACCESS = {
@@ -1308,9 +1159,10 @@
         };
 
         let configCache = {};
+        let originalConfigSnapshot = {};
         let hasUnsavedChanges = false;
+        let vipUsersCache = [];
 
-        // DOM Elements
         const loadingScreen = document.getElementById('loadingScreen');
         const loginContainer = document.getElementById('loginContainer');
         const dashboard = document.getElementById('dashboard');
@@ -1322,16 +1174,23 @@
         const unsavedBadge = document.getElementById('unsavedBadge');
         const toast = document.getElementById('toast');
 
-        // ═══════════════════════════════════════════════════════════════
-        // INITIALIZATION
-        // ═══════════════════════════════════════════════════════════════
-
         window.addEventListener('load', () => {
             setTimeout(() => {
                 loadingScreen.classList.add('hidden');
                 checkAuthState();
             }, 1200);
         });
+
+        function setDefaultVipExpiry() {
+            const vipExpiryInput = document.getElementById('vipExpiryInput');
+            if (!vipExpiryInput) return;
+            const now = new Date();
+            now.setMonth(now.getMonth() + 1);
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            vipExpiryInput.value = `${yyyy}-${mm}-${dd}`;
+        }
 
         function checkAuthState() {
             onAuthStateChanged(auth, (user) => {
@@ -1346,10 +1205,6 @@
                 }
             });
         }
-
-        // ═══════════════════════════════════════════════════════════════
-        // LOGIN / LOGOUT
-        // ═══════════════════════════════════════════════════════════════
 
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1379,18 +1234,12 @@
             showToast('Logged out successfully', 'success');
         });
 
-        // ═══════════════════════════════════════════════════════════════
-        // LOAD CONFIG FROM FIREBASE
-        // ═══════════════════════════════════════════════════════════════
-
         async function loadConfig() {
             try {
                 const configDoc = await getDoc(doc(db, 'admin_controls', 'app_settings'));
-                
+
                 if (configDoc.exists()) {
                     configCache = configDoc.data();
-
-                    // Merge any missing default keys
                     Object.keys(DEFAULT_CONFIG).forEach(key => {
                         if (configCache[key] === undefined) {
                             configCache[key] = DEFAULT_CONFIG[key];
@@ -1398,7 +1247,6 @@
                     });
                 } else {
                     configCache = { ...DEFAULT_CONFIG };
-                    
                     Object.keys(FEATURES).forEach(category => {
                         FEATURES[category].forEach(feature => {
                             if (feature.type === 'access') {
@@ -1406,22 +1254,22 @@
                             }
                         });
                     });
-
-                    await setDoc(doc(db, 'admin_controls', 'app_settings'), configCache);
+                    await setDoc(doc(db, 'admin_controls', 'app_settings'), {
+                        ...configCache,
+                        updatedAt: serverTimestamp()
+                    });
                 }
 
+                originalConfigSnapshot = JSON.parse(JSON.stringify(configCache));
                 renderAllSections();
-                loadReferralData();
+                setDefaultVipExpiry();
+                await loadVipUsers();
                 showToast('✓ Config loaded successfully', 'success');
             } catch (error) {
                 console.error('Error loading config:', error);
                 showToast('✗ Error loading config', 'error');
             }
         }
-
-        // ═══════════════════════════════════════════════════════════════
-        // RENDER ALL SECTIONS
-        // ═══════════════════════════════════════════════════════════════
 
         function renderAllSections() {
             renderSection('adSettings', 'adSettings');
@@ -1440,7 +1288,6 @@
 
             FEATURES[categoryKey].forEach(feature => {
                 let card;
-                
                 if (feature.type === 'access') {
                     card = createAccessCard(feature);
                 } else if (feature.type === 'toggle') {
@@ -1448,20 +1295,13 @@
                 } else if (feature.type === 'input') {
                     card = createInputCard(feature);
                 }
-
-                if (card) {
-                    container.appendChild(card);
-                }
+                if (card) container.appendChild(card);
             });
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // CREATE ACCESS CARD (4-option selector)
-        // ═══════════════════════════════════════════════════════════════
-
         function createAccessCard(feature) {
             const card = document.createElement('div');
-            
+
             let accessConfig = configCache[feature.key];
             if (!accessConfig || typeof accessConfig !== 'object') {
                 accessConfig = { ...DEFAULT_ACCESS };
@@ -1469,7 +1309,6 @@
             }
 
             const currentMode = accessConfig.mode || 'free';
-
             card.className = `feature-card mode-${currentMode}`;
             card.dataset.key = feature.key;
 
@@ -1484,6 +1323,7 @@
                         <div class="feature-description">${feature.desc}</div>
                     </div>
                 </div>
+
                 <div class="access-selector">
                     <div class="access-label">Access Mode</div>
                     <div class="access-options">
@@ -1501,6 +1341,7 @@
                         </button>
                     </div>
                 </div>
+
                 <div class="ad-settings ${currentMode === 'ad' ? 'show' : ''}">
                     <div class="ad-settings-title">
                         <i class="fas fa-cog"></i> Ad Unlock Settings
@@ -1549,6 +1390,7 @@
                         configCache[key] = { ...DEFAULT_ACCESS };
                     }
                     configCache[key].mode = mode;
+
                     markUnsaved();
                 });
             });
@@ -1568,14 +1410,10 @@
             return card;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // CREATE TOGGLE CARD
-        // ═══════════════════════════════════════════════════════════════
-
         function createToggleCard(feature) {
             const card = document.createElement('div');
             card.className = 'toggle-card';
-            
+
             const isActive = configCache[feature.key] === true;
 
             card.innerHTML = `
@@ -1604,10 +1442,6 @@
             return card;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // CREATE INPUT CARD
-        // ═══════════════════════════════════════════════════════════════
-
         function createInputCard(feature) {
             const card = document.createElement('div');
             card.className = 'input-card';
@@ -1627,10 +1461,9 @@
                 const key = e.target.dataset.key;
                 let val = e.target.value;
 
-                // Auto-convert numeric fields
                 if (['adFrequency', 'referralTrialDays', 'redeemTrialDays', 'maxRedeemsPerCode'].includes(key)) {
-                    const numVal = parseInt(val);
-                    configCache[key] = isNaN(numVal) ? val : numVal;
+                    const parsed = parseInt(val);
+                    configCache[key] = isNaN(parsed) ? val : parsed;
                 } else {
                     configCache[key] = val;
                 }
@@ -1640,159 +1473,202 @@
             return card;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // 🆕 REFERRAL TRACKING — Load & Display
-        // ═══════════════════════════════════════════════════════════════
-
-        async function loadReferralData() {
-            const statsContainer = document.getElementById('referralStats');
-            const tableContainer = document.getElementById('referralTable');
+        // VIP MANAGEMENT
+        async function loadVipUsers() {
+            const tbody = document.getElementById('vipUserTableBody');
+            if (!tbody) return;
 
             try {
-                const referralsRef = collection(db, 'referrals');
-                const q = query(referralsRef, orderBy('totalRedeems', 'desc'), limit(50));
-                const snapshot = await getDocs(q);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="padding: 16px; color: var(--text-grey); text-align: center;">
+                            Loading VIP users...
+                        </td>
+                    </tr>
+                `;
+
+                const snapshot = await getDocs(collection(db, 'vip_clients'));
+                vipUsersCache = [];
 
                 if (snapshot.empty) {
-                    statsContainer.innerHTML = '';
-                    tableContainer.innerHTML = `
-                        <div class="referral-table-container">
-                            <div class="empty-state">
-                                <i class="fas fa-users"></i>
-                                <p>এখনো কোনো referral data নেই</p>
-                                <p style="font-size: 12px; margin-top: 8px;">Users app ব্যবহার শুরু করলে এখানে দেখাবে</p>
-                            </div>
-                        </div>
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" style="padding: 16px; color: var(--text-grey); text-align: center;">
+                                No VIP users found
+                            </td>
+                        </tr>
                     `;
                     return;
                 }
 
-                // Calculate stats
-                let totalUsers = 0;
-                let totalRedeems = 0;
-                let activeReferrers = 0;
-
-                const rows = [];
-
-                snapshot.forEach(docSnap => {
+                snapshot.forEach((docSnap) => {
                     const data = docSnap.data();
-                    totalUsers++;
-                    totalRedeems += (data.totalRedeems || 0);
-                    if ((data.totalRedeems || 0) > 0) activeReferrers++;
-
-                    rows.push({
-                        id: docSnap.id,
-                        code: data.myCode || 'N/A',
-                        totalRedeems: data.totalRedeems || 0,
-                        rewardsClaimed: data.rewardsClaimed || 0,
-                        hasRedeemed: data.hasRedeemedOthersCode || false,
-                        redeemedCode: data.redeemedCode || '',
-                        redeemedBy: data.redeemedBy || []
+                    vipUsersCache.push({
+                        email: docSnap.id,
+                        password: data.password || '',
+                        activeDevices: data.activeDevices || 0,
+                        deviceLimit: data.deviceLimit || 1,
+                        expiryDate: data.expiryDate || '',
                     });
                 });
 
-                // Render stats
-                statsContainer.innerHTML = `
-                    <div class="stat-card">
-                        <div class="stat-number">${totalUsers}</div>
-                        <div class="stat-label">Total Users</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">${totalRedeems}</div>
-                        <div class="stat-label">Total Redeems</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">${activeReferrers}</div>
-                        <div class="stat-label">Active Referrers</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">${totalUsers > 0 ? Math.round((totalRedeems / totalUsers) * 100) : 0}%</div>
-                        <div class="stat-label">Referral Rate</div>
-                    </div>
-                `;
-
-                // Render table
-                let tableRows = '';
-                rows.forEach(row => {
-                    const redeemersStr = row.redeemedBy.length > 0 
-                        ? row.redeemedBy.slice(0, 3).join(', ') + (row.redeemedBy.length > 3 ? ` +${row.redeemedBy.length - 3} more` : '')
-                        : '—';
-
-                    tableRows += `
-                        <tr>
-                            <td><span class="code-badge">${row.code}</span></td>
-                            <td><span class="count-badge">${row.totalRedeems}</span></td>
-                            <td>${row.hasRedeemed ? `<span class="code-badge">${row.redeemedCode}</span>` : '—'}</td>
-                            <td style="font-size: 12px; color: var(--text-grey);">${redeemersStr}</td>
-                        </tr>
-                    `;
-                });
-
-                tableContainer.innerHTML = `
-                    <div class="referral-table-container">
-                        <div class="referral-table-header">
-                            <span class="referral-table-title">📊 Referral Details (Top 50)</span>
-                            <button class="btn-refresh" onclick="location.reload()">
-                                <i class="fas fa-sync-alt"></i> Refresh
-                            </button>
-                        </div>
-                        <table class="referral-table">
-                            <thead>
-                                <tr>
-                                    <th>Code</th>
-                                    <th>Redeems</th>
-                                    <th>Used Code</th>
-                                    <th>Redeemed By</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${tableRows}
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-
+                renderVipUsers();
             } catch (error) {
-                console.error('Error loading referral data:', error);
-                statsContainer.innerHTML = '';
-                tableContainer.innerHTML = `
-                    <div class="referral-table-container">
-                        <div class="empty-state">
-                            <i class="fas fa-exclamation-triangle"></i>
-                            <p>Referral data load করতে সমস্যা হয়েছে</p>
-                            <p style="font-size: 12px; margin-top: 8px;">${error.message}</p>
-                        </div>
-                    </div>
+                console.error('Error loading VIP users:', error);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="padding: 16px; color: var(--error); text-align: center;">
+                            Failed to load VIP users
+                        </td>
+                    </tr>
                 `;
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // SAVE CONFIG
-        // ═══════════════════════════════════════════════════════════════
+        function renderVipUsers() {
+            const tbody = document.getElementById('vipUserTableBody');
+            if (!tbody) return;
+
+            if (!vipUsersCache.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="padding: 16px; color: var(--text-grey); text-align: center;">
+                            No VIP users found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = vipUsersCache.map(user => `
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 12px; color: white;">${user.email}</td>
+                    <td style="padding: 12px; color: var(--text-grey);">${user.password}</td>
+                    <td style="padding: 12px; color: white;">${user.activeDevices}/${user.deviceLimit}</td>
+                    <td style="padding: 12px; color: white;">${user.expiryDate}</td>
+                    <td style="padding: 12px;">
+                        <button
+                            onclick="deleteVipUser('${user.email}')"
+                            style="
+                                background: rgba(255, 23, 68, 0.1);
+                                border: 1px solid var(--error);
+                                color: var(--error);
+                                padding: 8px 12px;
+                                border-radius: 8px;
+                                cursor: pointer;
+                                font-size: 12px;
+                                font-weight: 600;
+                            "
+                        >
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function addVipUser() {
+            const emailInput = document.getElementById('vipEmailInput');
+            const passwordInput = document.getElementById('vipPasswordInput');
+            const deviceLimitInput = document.getElementById('vipDeviceLimitInput');
+            const expiryInput = document.getElementById('vipExpiryInput');
+
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value.trim();
+            const deviceLimit = parseInt(deviceLimitInput.value || '1');
+            const expiryDate = expiryInput.value;
+
+            if (!email || !password || !expiryDate) {
+                showToast('সব VIP field পূরণ করুন', 'error');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                showToast('Valid email দিন', 'error');
+                return;
+            }
+
+            try {
+                await setDoc(doc(db, 'vip_clients', email), {
+                    password,
+                    deviceLimit,
+                    activeDevices: 0,
+                    expiryDate,
+                    createdAt: new Date().toISOString()
+                }, { merge: true });
+
+                showToast('✓ VIP user added successfully', 'success');
+
+                emailInput.value = '';
+                passwordInput.value = '';
+                deviceLimitInput.value = '1';
+                setDefaultVipExpiry();
+
+                await loadVipUsers();
+            } catch (error) {
+                console.error('Add VIP error:', error);
+                showToast('✗ VIP add failed', 'error');
+            }
+        }
+
+        async function deleteVipUser(email) {
+            if (!confirm(`Delete VIP user: ${email} ?`)) return;
+
+            try {
+                await deleteDoc(doc(db, 'vip_clients', email));
+                showToast('✓ VIP user deleted', 'success');
+                await loadVipUsers();
+            } catch (error) {
+                console.error('Delete VIP error:', error);
+                showToast('✗ VIP delete failed', 'error');
+            }
+        }
+
+        window.deleteVipUser = deleteVipUser;
+
+        // Save only if changed
+        function isConfigChanged() {
+            return JSON.stringify(configCache) !== JSON.stringify(originalConfigSnapshot);
+        }
 
         btnSave.addEventListener('click', async () => {
+            if (!isConfigChanged()) {
+                showToast('No changes to save', 'success');
+                hasUnsavedChanges = false;
+                unsavedBadge.classList.remove('show');
+                return;
+            }
+
             btnSave.disabled = true;
             btnSave.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
 
             try {
-                // Clean up numeric fields before saving
                 const numericKeys = ['adFrequency', 'referralTrialDays', 'redeemTrialDays', 'maxRedeemsPerCode'];
                 numericKeys.forEach(key => {
                     if (configCache[key] !== undefined) {
-                        const val = parseInt(configCache[key]);
-                        if (!isNaN(val)) {
-                            configCache[key] = val;
+                        const parsed = parseInt(configCache[key]);
+                        if (!isNaN(parsed)) {
+                            configCache[key] = parsed;
                         }
                     }
                 });
 
-                await setDoc(doc(db, 'admin_controls', 'app_settings'), configCache, { merge: true });
-                
+                const nextVersion = (configCache.configVersion || 1) + 1;
+
+                const finalPayload = {
+                    ...configCache,
+                    configVersion: nextVersion,
+                    updatedAt: serverTimestamp()
+                };
+
+                await setDoc(doc(db, 'admin_controls', 'app_settings'), finalPayload, { merge: true });
+
+                configCache = { ...configCache, configVersion: nextVersion };
+                originalConfigSnapshot = JSON.parse(JSON.stringify(configCache));
+
                 hasUnsavedChanges = false;
                 unsavedBadge.classList.remove('show');
                 showToast('✓ All changes saved to Firebase!', 'success');
-                
             } catch (error) {
                 console.error('Save error:', error);
                 showToast('✗ Save failed: ' + error.message, 'error');
@@ -1802,9 +1678,14 @@
             btnSave.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Save All Changes';
         });
 
-        // ═══════════════════════════════════════════════════════════════
-        // UTILITIES
-        // ═══════════════════════════════════════════════════════════════
+        document.getElementById('btnAddVip')?.addEventListener('click', async () => {
+            await addVipUser();
+        });
+
+        document.getElementById('btnRefreshVip')?.addEventListener('click', async () => {
+            await loadVipUsers();
+            showToast('✓ VIP list refreshed', 'success');
+        });
 
         function markUnsaved() {
             hasUnsavedChanges = true;
@@ -1826,7 +1707,6 @@
                 e.returnValue = '';
             }
         });
-
     </script>
 
 </body>
