@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Beep Pro - Admin Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --dark-gold: #B8860B;
+            --cyan: #00D9FF;
+            --black: #000000;
+            --dark-bg: #0A0A0A;
+            --card-bg: #141414;
+            --border: #2A2A2A;
+            --text-white: #FFFFFF;
+            --text-grey: #888888;
+            --success: #00C853;
+            --error: #FF1744;
+            --warning: #FF9100;
+            --premium: #9C27B0;
+            --free: #00E676;
+            --ad: #FF6D00;
+            --disabled: #616161;
+            --referral: #00BCD4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            min-height: 100vh;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            color: var(--gold);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: none;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-logo h1 {
+            color: var(--gold);
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .login-logo p {
+            color: var(--text-grey);
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            border: none;
+            border-radius: 12px;
+            color: var(--black);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: rgba(255, 23, 68, 0.1);
+            border: 1px solid var(--error);
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 20px;
+            color: var(--error);
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 24px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 36px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-left h1 {
+            color: var(--gold);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .header-left p {
+            color: var(--text-grey);
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-email {
+            color: var(--text-grey);
+            font-size: 14px;
+            padding: 12px 18px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .btn-logout {
+            padding: 12px 24px;
+            background: rgba(255, 23, 68, 0.1);
+            border: 1px solid var(--error);
+            border-radius: 10px;
+            color: var(--error);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-logout:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-grey);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.free { background: var(--free); }
+        .legend-dot.ad { background: var(--ad); }
+        .legend-dot.premium { background: var(--premium); }
+        .legend-dot.disabled { background: var(--disabled); }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 26px;
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .unsaved-badge {
+            display: none;
+            background: rgba(255, 145, 0, 0.15);
+            border: 1px solid var(--warning);
+            padding: 10px 18px;
+            border-radius: 10px;
+            color: var(--warning);
+            font-size: 14px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        .unsaved-badge.show {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .btn-save {
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            border: none;
+            border-radius: 12px;
+            color: var(--black);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-save:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Section */
+        .control-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 18px 24px;
+            background: rgba(255, 215, 0, 0.05);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+        }
+
+        .section-header.referral-header {
+            background: rgba(0, 188, 212, 0.05);
+            border-left: 4px solid var(--referral);
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--gold);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title.referral-title {
+            color: var(--referral);
+        }
+
+        .section-title i {
+            font-size: 22px;
+        }
+
+        .section-subtitle {
+            color: var(--text-grey);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        /* Feature Card */
+        .feature-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .feature-card.mode-free { border-left: 4px solid var(--free); }
+        .feature-card.mode-ad { border-left: 4px solid var(--ad); }
+        .feature-card.mode-premium { border-left: 4px solid var(--premium); }
+        .feature-card.mode-disabled { border-left: 4px solid var(--disabled); opacity: 0.6; }
+
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature-info {
+            flex: 1;
+        }
+
+        .feature-name {
+            color: var(--text-white);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-name i {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .feature-key {
+            color: var(--text-grey);
+            font-size: 11px;
+            font-family: monospace;
+            background: var(--card-bg);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .feature-description {
+            color: var(--text-grey);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Access Mode Selector */
+        .access-selector {
+            margin-top: 20px;
+        }
+
+        .access-label {
+            color: var(--text-grey);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .access-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .access-btn {
+            padding: 12px 8px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-grey);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .access-btn:hover {
+            border-color: var(--text-grey);
+        }
+
+        .access-btn.active {
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .access-btn.free.active {
+            background: var(--free);
+            border-color: var(--free);
+        }
+
+        .access-btn.ad.active {
+            background: var(--ad);
+            border-color: var(--ad);
+        }
+
+        .access-btn.premium.active {
+            background: var(--premium);
+            border-color: var(--premium);
+            color: white;
+        }
+
+        .access-btn.disabled.active {
+            background: var(--disabled);
+            border-color: var(--disabled);
+            color: white;
+        }
+
+        /* Ad Settings (shown when AD mode selected) */
+        .ad-settings {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(255, 109, 0, 0.08);
+            border: 1px solid var(--ad);
+            border-radius: 12px;
+        }
+
+        .ad-settings.show {
+            display: block;
+        }
+
+        .ad-settings-title {
+            color: var(--ad);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ad-settings-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .ad-settings-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .ad-input-group {
+            flex: 1;
+        }
+
+        .ad-input-group label {
+            display: block;
+            color: var(--text-grey);
+            font-size: 11px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .ad-input-group input,
+        .ad-input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-white);
+            font-size: 13px;
+        }
+
+        .ad-input-group input:focus,
+        .ad-input-group select:focus {
+            outline: none;
+            border-color: var(--ad);
+        }
+
+        /* Input Fields */
+        .input-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .input-card:hover {
+            border-color: var(--cyan);
+        }
+
+        .input-card .feature-name {
+            margin-bottom: 16px;
+        }
+
+        .input-card input,
+        .input-card select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-white);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .input-card input:focus,
+        .input-card select:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+        }
+
+        /* Toggle */
+        .toggle-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .toggle-card:hover {
+            border-color: var(--cyan);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 56px;
+            height: 28px;
+            background: var(--border);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.active {
+            background: var(--gold);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(28px);
+        }
+
+        /* Referral Stats Card */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--dark-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--referral);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--referral);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Referral Table */
+        .referral-table-container {
+            background: var(--dark-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .referral-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .referral-table-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .btn-refresh {
+            padding: 8px 16px;
+            background: rgba(0, 188, 212, 0.1);
+            border: 1px solid var(--referral);
+            border-radius: 8px;
+            color: var(--referral);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-refresh:hover {
+            background: var(--referral);
+            color: var(--black);
+        }
+
+        .referral-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .referral-table th {
+            background: var(--card-bg);
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 12px;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .referral-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-white);
+        }
+
+        .referral-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .referral-table tr:hover td {
+            background: rgba(0, 188, 212, 0.03);
+        }
+
+        .code-badge {
+            background: rgba(0, 188, 212, 0.1);
+            border: 1px solid var(--referral);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--referral);
+        }
+
+        .count-badge {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-grey);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--border) 50%, transparent 100%);
+            margin: 40px 0;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 18px 28px;
+            border-radius: 14px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            display: none;
+            z-index: 10000;
+            animation: slideIn 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-success {
+            background: linear-gradient(135deg, var(--success) 0%, #00A844 100%);
+        }
+
+        .toast-error {
+            background: linear-gradient(135deg, var(--error) 0%, #D50000 100%);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .header-right {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .access-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .panel-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-save {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .legend {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .referral-table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <div class="loading-text">👑 QR Beep Pro Admin Loading...</div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>👑 QR Beep Pro</h1>
+                <p>Admin Control Panel • VHIR</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Admin Email</label>
+                    <input type="email" id="loginEmail" placeholder="admin@vhir.com" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-login" id="btnLogin">
+                    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                </button>
+                <div class="error-message" id="loginError"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>👑 QR Beep Pro Admin</h1>
+                <p>Complete Feature & Monetization Control</p>
+            </div>
+            <div class="header-right">
+                <span class="admin-email" id="adminEmail">Loading...</span>
+                <button class="btn-logout" id="btnLogout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot free"></div>
+                <span><strong>FREE</strong> — সবাই ফ্রিতে ব্যবহার করতে পারবে</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot ad"></div>
+                <span><strong>WATCH AD</strong> — Ad দেখে unlock করবে</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot premium"></div>
+                <span><strong>PREMIUM</strong> — শুধু Pro users পাবে</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot disabled"></div>
+                <span><strong>DISABLED</strong> — সবার জন্য বন্ধ</span>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">⚙️ Feature Access Control</h2>
+                </div>
+                <div class="header-actions">
+                    <span class="unsaved-badge" id="unsavedBadge">
+                        <i class="fas fa-exclamation-circle"></i> Unsaved Changes
+                    </span>
+                    <button class="btn-save" id="btnSave">
+                        <i class="fas fa-cloud-upload-alt"></i> Save All Changes
+                    </button>
+                </div>
+            </div>
+
+            <!-- UNITY ADS SETTINGS -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-ad"></i> Unity Ads Configuration
+                        </h3>
+                        <p class="section-subtitle">Unity Ads IDs এবং global ad settings</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="adSettings"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- SCANNER FEATURES -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-qrcode"></i> Scanner Features
+                        </h3>
+                        <p class="section-subtitle">QR/Barcode স্ক্যানার ফিচারগুলোর access control</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="scannerFeatures"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- GENERATOR FEATURES -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-palette"></i> Generator Templates
+                        </h3>
+                        <p class="section-subtitle">QR জেনারেটর টেমপ্লেটগুলোর access control</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="generatorFeatures"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- PREMIUM FEATURES -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-crown"></i> Premium Features
+                        </h3>
+                        <p class="section-subtitle">Premium/Pro exclusive ফিচারসমূহ</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="premiumFeatures"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- PRICING -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-dollar-sign"></i> Pricing & Discount
+                        </h3>
+                        <p class="section-subtitle">Subscription pricing এবং discount settings</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="pricingSettings"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- 🆕 APP SHARE & REFERRAL SETTINGS -->
+            <div class="control-section">
+                <div class="section-header referral-header">
+                    <div>
+                        <h3 class="section-title referral-title">
+                            <i class="fas fa-share-alt"></i> App Share & Referral System
+                        </h3>
+                        <p class="section-subtitle">App শেয়ার লিঙ্ক, রেফারেল সিস্টেম ও ট্রায়াল কন্ট্রোল</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="shareReferralSettings"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- 🆕 REFERRAL TRACKING -->
+            <div class="control-section">
+                <div class="section-header referral-header">
+                    <div>
+                        <h3 class="section-title referral-title">
+                            <i class="fas fa-users"></i> Referral Tracking
+                        </h3>
+                        <p class="section-subtitle">কে কার code ব্যবহার করেছে — লাইভ ট্র্যাকিং</p>
+                    </div>
+                </div>
+                <div id="referralStats" class="stats-grid"></div>
+                <div id="referralTable"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- GLOBAL CONTROLS -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-cog"></i> Global Controls
+                        </h3>
+                        <p class="section-subtitle">App-wide settings এবং security controls</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="globalControls"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- NOTICE -->
+            <div class="control-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-bell"></i> In-App Notice Popup
+                        </h3>
+                        <p class="section-subtitle">App এ popup notice দেখানোর settings</p>
+                    </div>
+                </div>
+                <div class="feature-grid" id="noticeSettings"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyB5LeWp-M_U-7E3r8oCStLE54_iy6-Pykc",
+            authDomain: "qrbeep-87866.firebaseapp.com",
+            databaseURL: "https://qrbeep-87866-default-rtdb.firebaseio.com",
+            projectId: "qrbeep-87866",
+            storageBucket: "qrbeep-87866.firebasestorage.app",
+            messagingSenderId: "386290904185",
+            appId: "1:386290904185:web:3d0528be761a503c26b8a8",
+            measurementId: "G-72WM8BH8E5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // ═══════════════════════════════════════════════════════════════
+        // FEATURE DEFINITIONS
+        // ═══════════════════════════════════════════════════════════════
+
+        const FEATURES = {
+            // Ad Settings (input type)
+            adSettings: [
+                { key: 'showAds', name: 'Enable Ads', icon: 'fa-ad', desc: 'Master switch for all ads', type: 'toggle' },
+                { key: 'adSoundMuted', name: 'Mute Ad Sound', icon: 'fa-volume-mute', desc: 'Mute all ad audio', type: 'toggle' },
+                { key: 'adFrequency', name: 'Ad Frequency', icon: 'fa-hashtag', desc: 'Show interstitial after X scans', type: 'input', placeholder: '3' },
+                { key: 'unityGameId', name: 'Unity Game ID', icon: 'fa-gamepad', desc: 'Unity Ads dashboard থেকে Game ID', type: 'input', placeholder: '5678901' },
+                { key: 'unityBannerPlacement', name: 'Banner Placement', icon: 'fa-rectangle-ad', desc: 'Banner ad placement ID', type: 'input', placeholder: 'Banner_Android' },
+                { key: 'unityInterstitialPlacement', name: 'Interstitial Placement', icon: 'fa-expand', desc: 'Interstitial placement ID', type: 'input', placeholder: 'Interstitial_Android' },
+                { key: 'unityRewardedPlacement', name: 'Rewarded Placement', icon: 'fa-gift', desc: 'Rewarded ad placement ID', type: 'input', placeholder: 'Rewarded_Android' }
+            ],
+
+            // Scanner Features (access type)
+            scannerFeatures: [
+                { key: 'galleryScan', name: 'Gallery Scan', icon: 'fa-image', desc: 'Gallery থেকে QR scan করা', type: 'access' },
+                { key: 'paymentScanner', name: 'Payment Scanner', icon: 'fa-credit-card', desc: 'Payment QR special mode', type: 'access' },
+                { key: 'batchScan', name: 'Batch Scanning', icon: 'fa-layer-group', desc: 'একসাথে multiple QR scan', type: 'access' },
+                { key: 'continuousScan', name: 'Continuous Scan', icon: 'fa-infinity', desc: 'Non-stop scanning mode', type: 'access' }
+            ],
+
+            // Generator Features (access type)
+            generatorFeatures: [
+                { key: 'genWifi', name: 'WiFi QR', icon: 'fa-wifi', desc: 'WiFi connection QR তৈরি', type: 'access' },
+                { key: 'genVcard', name: 'vCard QR', icon: 'fa-address-card', desc: 'Contact card QR', type: 'access' },
+                { key: 'genUrl', name: 'URL QR', icon: 'fa-link', desc: 'Website link QR', type: 'access' },
+                { key: 'genGeo', name: 'Location QR', icon: 'fa-map-marker-alt', desc: 'GPS location QR', type: 'access' },
+                { key: 'genSms', name: 'SMS QR', icon: 'fa-sms', desc: 'SMS message QR', type: 'access' },
+                { key: 'genWhatsapp', name: 'WhatsApp QR', icon: 'fa-whatsapp', desc: 'WhatsApp direct message', type: 'access' },
+                { key: 'genInsta', name: 'Instagram QR', icon: 'fa-instagram', desc: 'Instagram profile QR', type: 'access' },
+                { key: 'genYoutube', name: 'YouTube QR', icon: 'fa-youtube', desc: 'YouTube video/channel QR', type: 'access' },
+                { key: 'genPaypal', name: 'PayPal QR', icon: 'fa-paypal', desc: 'PayPal payment QR', type: 'access' },
+                { key: 'genCrypto', name: 'Crypto QR', icon: 'fa-bitcoin', desc: 'Cryptocurrency address QR', type: 'access' },
+                { key: 'genEvent', name: 'Event QR', icon: 'fa-calendar-check', desc: 'Calendar event QR', type: 'access' },
+                { key: 'genApp', name: 'App Store QR', icon: 'fa-mobile-alt', desc: 'App download QR', type: 'access' },
+                { key: 'genSpotify', name: 'Spotify QR', icon: 'fa-spotify', desc: 'Spotify song/playlist QR', type: 'access' }
+            ],
+
+            // Premium Features (access type)
+            premiumFeatures: [
+                { key: 'vault', name: 'Secure Vault', icon: 'fa-vault', desc: 'Encrypted private storage', type: 'access' },
+                { key: 'customLogo', name: 'Custom Logo', icon: 'fa-stamp', desc: 'QR এ custom logo যোগ', type: 'access' },
+                { key: 'aiShield', name: 'AI Phishing Shield', icon: 'fa-shield-alt', desc: 'AI-powered security check', type: 'access' },
+                { key: 'export4k', name: '4K Export', icon: 'fa-hd-video', desc: 'Ultra HD quality export', type: 'access' },
+                { key: 'unlimitedHistory', name: 'Unlimited History', icon: 'fa-history', desc: 'সীমাহীন scan history', type: 'access' },
+                { key: 'customColors', name: 'Custom QR Colors', icon: 'fa-palette', desc: 'QR code color customization', type: 'access' },
+                { key: 'bulkGenerate', name: 'Bulk Generate', icon: 'fa-copy', desc: 'একসাথে multiple QR তৈরি', type: 'access' },
+                { key: 'analytics', name: 'Scan Analytics', icon: 'fa-chart-line', desc: 'Detailed scan statistics', type: 'access' }
+            ],
+
+            // Pricing Settings (input type)
+            pricingSettings: [
+                { key: 'weeklyPrice', name: 'Weekly Price', icon: 'fa-calendar-week', desc: 'সাপ্তাহিক subscription price', type: 'input', placeholder: '$1.99' },
+                { key: 'monthlyPrice', name: 'Monthly Price', icon: 'fa-calendar-alt', desc: 'মাসিক subscription price', type: 'input', placeholder: '$4.99' },
+                { key: 'yearlyPrice', name: 'Yearly Price', icon: 'fa-calendar', desc: 'বার্ষিক subscription price', type: 'input', placeholder: '$29.99' },
+                { key: 'isDiscountActive', name: 'Show Discount', icon: 'fa-tag', desc: 'Discount badge দেখাবে', type: 'toggle' },
+                { key: 'discountText', name: 'Discount Text', icon: 'fa-percent', desc: 'Discount message (e.g. 50% OFF)', type: 'input', placeholder: '50% OFF - Limited Time!' }
+            ],
+
+            // 🆕 Share & Referral Settings
+            shareReferralSettings: [
+                { key: 'appShareLink', name: 'App Share Link', icon: 'fa-link', desc: 'App share করলে কোন link যাবে', type: 'input', placeholder: 'https://play.google.com/store/apps/details?id=com.qr.beep.qrbeep' },
+                { key: 'appShareMessage', name: 'Share Message (Optional)', icon: 'fa-comment-dots', desc: 'Custom share message — খালি থাকলে default', type: 'input', placeholder: 'Download QR Beep Pro - The best scanner!' },
+                { key: 'referralEnabled', name: 'Referral System ON/OFF', icon: 'fa-user-plus', desc: 'রেফারেল code share ও reward সিস্টেম', type: 'toggle' },
+                { key: 'referralTrialDays', name: 'Referral Trial Days', icon: 'fa-calendar-day', desc: 'রেফারেল শেয়ারে কতদিনের trial পাবে', type: 'input', placeholder: '3' },
+                { key: 'redeemEnabled', name: 'Redeem System ON/OFF', icon: 'fa-ticket-alt', desc: 'অন্যের code redeem করার সিস্টেম', type: 'toggle' },
+                { key: 'redeemTrialDays', name: 'Redeem Trial Days', icon: 'fa-calendar-check', desc: 'Code redeem করলে কতদিনের trial পাবে', type: 'input', placeholder: '3' },
+                { key: 'maxRedeemsPerCode', name: 'Max Redeems Per Code', icon: 'fa-users-cog', desc: 'একটা code সর্বোচ্চ কতজন ব্যবহার করতে পারবে (0 = unlimited)', type: 'input', placeholder: '0' }
+            ],
+
+            // Global Controls (toggle/input type)
+            globalControls: [
+                { key: 'forceUpdate', name: 'Force Update', icon: 'fa-sync-alt', desc: 'App update mandatory করুন', type: 'toggle' },
+                { key: 'maintenanceMode', name: 'Maintenance Mode', icon: 'fa-tools', desc: 'পুরো app বন্ধ রাখুন', type: 'toggle' },
+                { key: 'minAppVersion', name: 'Min App Version', icon: 'fa-code-branch', desc: 'Minimum required version', type: 'input', placeholder: '2.0.0' },
+                { key: 'privacyUrl', name: 'Privacy Policy URL', icon: 'fa-shield-alt', desc: 'Privacy policy page link', type: 'input', placeholder: 'https://vhir.com/privacy' },
+                { key: 'termsUrl', name: 'Terms URL', icon: 'fa-file-contract', desc: 'Terms of service link', type: 'input', placeholder: 'https://vhir.com/terms' }
+            ],
+
+            // Notice Settings
+            noticeSettings: [
+                { key: 'noticeActive', name: 'Show Notice', icon: 'fa-bell', desc: 'In-app popup দেখাবে', type: 'toggle' },
+                { key: 'noticeTitle', name: 'Notice Title', icon: 'fa-heading', desc: 'Popup এর title', type: 'input', placeholder: '🎉 New Update Available!' },
+                { key: 'noticeBody', name: 'Notice Message', icon: 'fa-align-left', desc: 'Popup এর main message', type: 'input', placeholder: 'Check out amazing new features!' },
+                { key: 'noticeLink', name: 'Notice Link', icon: 'fa-link', desc: 'Optional action button link', type: 'input', placeholder: 'https://...' },
+                { key: 'noticeBtnText', name: 'Button Text', icon: 'fa-mouse-pointer', desc: 'Action button text', type: 'input', placeholder: 'Learn More' }
+            ]
+        };
+
+        // ═══════════════════════════════════════════════════════════════
+        // DEFAULT CONFIG
+        // ═══════════════════════════════════════════════════════════════
+
+        const DEFAULT_CONFIG = {
+            // Ad Settings
+            showAds: true,
+            adSoundMuted: false,
+            adFrequency: 3,
+            unityGameId: '',
+            unityBannerPlacement: 'Banner_Android',
+            unityInterstitialPlacement: 'Interstitial_Android',
+            unityRewardedPlacement: 'Rewarded_Android',
+
+            // Pricing
+            weeklyPrice: '$1.99',
+            monthlyPrice: '$4.99',
+            yearlyPrice: '$29.99',
+            isDiscountActive: false,
+            discountText: '',
+
+            // 🆕 Share & Referral
+            appShareLink: 'https://play.google.com/store/apps/details?id=com.qr.beep.qrbeep',
+            appShareMessage: '',
+            referralEnabled: true,
+            referralTrialDays: 3,
+            redeemEnabled: true,
+            redeemTrialDays: 3,
+            maxRedeemsPerCode: 0,
+
+            // Global
+            forceUpdate: false,
+            maintenanceMode: false,
+            minAppVersion: '1.0.0',
+            privacyUrl: 'https://vhir.com/privacy',
+            termsUrl: 'https://vhir.com/terms',
+
+            // Notice
+            noticeActive: false,
+            noticeTitle: '',
+            noticeBody: '',
+            noticeLink: '',
+            noticeBtnText: 'Learn More'
+        };
+
+        const DEFAULT_ACCESS = {
+            mode: 'free',
+            adWatchCount: 1,
+            adUnlockDays: 1
+        };
+
+        let configCache = {};
+        let hasUnsavedChanges = false;
+
+        // DOM Elements
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loginContainer = document.getElementById('loginContainer');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const btnLogin = document.getElementById('btnLogin');
+        const btnLogout = document.getElementById('btnLogout');
+        const btnSave = document.getElementById('btnSave');
+        const unsavedBadge = document.getElementById('unsavedBadge');
+        const toast = document.getElementById('toast');
+
+        // ═══════════════════════════════════════════════════════════════
+        // INITIALIZATION
+        // ═══════════════════════════════════════════════════════════════
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                checkAuthState();
+            }, 1200);
+        });
+
+        function checkAuthState() {
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    document.getElementById('adminEmail').textContent = user.email;
+                    loginContainer.style.display = 'none';
+                    dashboard.style.display = 'block';
+                    loadConfig();
+                } else {
+                    loginContainer.style.display = 'flex';
+                    dashboard.style.display = 'none';
+                }
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // LOGIN / LOGOUT
+        // ═══════════════════════════════════════════════════════════════
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            btnLogin.disabled = true;
+            btnLogin.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+            loginError.style.display = 'none';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast('✓ Login successful!', 'success');
+            } catch (error) {
+                loginError.textContent = '❌ ' + error.message;
+                loginError.style.display = 'block';
+                btnLogin.disabled = false;
+                btnLogin.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login to Dashboard';
+            }
+        });
+
+        btnLogout.addEventListener('click', async () => {
+            if (hasUnsavedChanges) {
+                if (!confirm('⚠️ You have unsaved changes. Logout anyway?')) return;
+            }
+            await signOut(auth);
+            showToast('Logged out successfully', 'success');
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // LOAD CONFIG FROM FIREBASE
+        // ═══════════════════════════════════════════════════════════════
+
+        async function loadConfig() {
+            try {
+                const configDoc = await getDoc(doc(db, 'admin_controls', 'app_settings'));
+                
+                if (configDoc.exists()) {
+                    configCache = configDoc.data();
+
+                    // Merge any missing default keys
+                    Object.keys(DEFAULT_CONFIG).forEach(key => {
+                        if (configCache[key] === undefined) {
+                            configCache[key] = DEFAULT_CONFIG[key];
+                        }
+                    });
+                } else {
+                    configCache = { ...DEFAULT_CONFIG };
+                    
+                    Object.keys(FEATURES).forEach(category => {
+                        FEATURES[category].forEach(feature => {
+                            if (feature.type === 'access') {
+                                configCache[feature.key] = { ...DEFAULT_ACCESS };
+                            }
+                        });
+                    });
+
+                    await setDoc(doc(db, 'admin_controls', 'app_settings'), configCache);
+                }
+
+                renderAllSections();
+                loadReferralData();
+                showToast('✓ Config loaded successfully', 'success');
+            } catch (error) {
+                console.error('Error loading config:', error);
+                showToast('✗ Error loading config', 'error');
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // RENDER ALL SECTIONS
+        // ═══════════════════════════════════════════════════════════════
+
+        function renderAllSections() {
+            renderSection('adSettings', 'adSettings');
+            renderSection('scannerFeatures', 'scannerFeatures');
+            renderSection('generatorFeatures', 'generatorFeatures');
+            renderSection('premiumFeatures', 'premiumFeatures');
+            renderSection('pricingSettings', 'pricingSettings');
+            renderSection('shareReferralSettings', 'shareReferralSettings');
+            renderSection('globalControls', 'globalControls');
+            renderSection('noticeSettings', 'noticeSettings');
+        }
+
+        function renderSection(categoryKey, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            FEATURES[categoryKey].forEach(feature => {
+                let card;
+                
+                if (feature.type === 'access') {
+                    card = createAccessCard(feature);
+                } else if (feature.type === 'toggle') {
+                    card = createToggleCard(feature);
+                } else if (feature.type === 'input') {
+                    card = createInputCard(feature);
+                }
+
+                if (card) {
+                    container.appendChild(card);
+                }
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // CREATE ACCESS CARD (4-option selector)
+        // ═══════════════════════════════════════════════════════════════
+
+        function createAccessCard(feature) {
+            const card = document.createElement('div');
+            
+            let accessConfig = configCache[feature.key];
+            if (!accessConfig || typeof accessConfig !== 'object') {
+                accessConfig = { ...DEFAULT_ACCESS };
+                configCache[feature.key] = accessConfig;
+            }
+
+            const currentMode = accessConfig.mode || 'free';
+
+            card.className = `feature-card mode-${currentMode}`;
+            card.dataset.key = feature.key;
+
+            card.innerHTML = `
+                <div class="feature-header">
+                    <div class="feature-info">
+                        <div class="feature-name">
+                            <i class="fas ${feature.icon}"></i>
+                            ${feature.name}
+                        </div>
+                        <div class="feature-key">${feature.key}</div>
+                        <div class="feature-description">${feature.desc}</div>
+                    </div>
+                </div>
+                <div class="access-selector">
+                    <div class="access-label">Access Mode</div>
+                    <div class="access-options">
+                        <button class="access-btn free ${currentMode === 'free' ? 'active' : ''}" data-mode="free">
+                            <i class="fas fa-unlock"></i><br>FREE
+                        </button>
+                        <button class="access-btn ad ${currentMode === 'ad' ? 'active' : ''}" data-mode="ad">
+                            <i class="fas fa-play-circle"></i><br>WATCH AD
+                        </button>
+                        <button class="access-btn premium ${currentMode === 'premium' ? 'active' : ''}" data-mode="premium">
+                            <i class="fas fa-crown"></i><br>PREMIUM
+                        </button>
+                        <button class="access-btn disabled ${currentMode === 'disabled' ? 'active' : ''}" data-mode="disabled">
+                            <i class="fas fa-ban"></i><br>OFF
+                        </button>
+                    </div>
+                </div>
+                <div class="ad-settings ${currentMode === 'ad' ? 'show' : ''}">
+                    <div class="ad-settings-title">
+                        <i class="fas fa-cog"></i> Ad Unlock Settings
+                    </div>
+                    <div class="ad-settings-row">
+                        <div class="ad-input-group">
+                            <label>কতবার Ad দেখতে হবে?</label>
+                            <select class="ad-watch-count">
+                                <option value="1" ${accessConfig.adWatchCount == 1 ? 'selected' : ''}>1 বার</option>
+                                <option value="2" ${accessConfig.adWatchCount == 2 ? 'selected' : ''}>2 বার</option>
+                                <option value="3" ${accessConfig.adWatchCount == 3 ? 'selected' : ''}>3 বার</option>
+                                <option value="5" ${accessConfig.adWatchCount == 5 ? 'selected' : ''}>5 বার</option>
+                            </select>
+                        </div>
+                        <div class="ad-input-group">
+                            <label>কতদিন Unlock থাকবে?</label>
+                            <select class="ad-unlock-days">
+                                <option value="0" ${accessConfig.adUnlockDays == 0 ? 'selected' : ''}>শুধু এই session</option>
+                                <option value="1" ${accessConfig.adUnlockDays == 1 ? 'selected' : ''}>1 দিন</option>
+                                <option value="3" ${accessConfig.adUnlockDays == 3 ? 'selected' : ''}>3 দিন</option>
+                                <option value="7" ${accessConfig.adUnlockDays == 7 ? 'selected' : ''}>7 দিন</option>
+                                <option value="30" ${accessConfig.adUnlockDays == 30 ? 'selected' : ''}>30 দিন</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            card.querySelectorAll('.access-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.mode;
+                    const key = card.dataset.key;
+
+                    card.querySelectorAll('.access-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    card.className = `feature-card mode-${mode}`;
+
+                    const adSettings = card.querySelector('.ad-settings');
+                    if (mode === 'ad') {
+                        adSettings.classList.add('show');
+                    } else {
+                        adSettings.classList.remove('show');
+                    }
+
+                    if (!configCache[key] || typeof configCache[key] !== 'object') {
+                        configCache[key] = { ...DEFAULT_ACCESS };
+                    }
+                    configCache[key].mode = mode;
+                    markUnsaved();
+                });
+            });
+
+            card.querySelector('.ad-watch-count').addEventListener('change', (e) => {
+                const key = card.dataset.key;
+                configCache[key].adWatchCount = parseInt(e.target.value);
+                markUnsaved();
+            });
+
+            card.querySelector('.ad-unlock-days').addEventListener('change', (e) => {
+                const key = card.dataset.key;
+                configCache[key].adUnlockDays = parseInt(e.target.value);
+                markUnsaved();
+            });
+
+            return card;
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // CREATE TOGGLE CARD
+        // ═══════════════════════════════════════════════════════════════
+
+        function createToggleCard(feature) {
+            const card = document.createElement('div');
+            card.className = 'toggle-card';
+            
+            const isActive = configCache[feature.key] === true;
+
+            card.innerHTML = `
+                <div class="feature-info">
+                    <div class="feature-name">
+                        <i class="fas ${feature.icon}"></i>
+                        ${feature.name}
+                    </div>
+                    <div class="feature-description">${feature.desc}</div>
+                </div>
+                <div class="toggle-switch ${isActive ? 'active' : ''}" data-key="${feature.key}">
+                    <div class="toggle-slider"></div>
+                </div>
+            `;
+
+            card.querySelector('.toggle-switch').addEventListener('click', (e) => {
+                const toggle = e.currentTarget;
+                const key = toggle.dataset.key;
+                const isNowActive = !toggle.classList.contains('active');
+
+                toggle.classList.toggle('active');
+                configCache[key] = isNowActive;
+                markUnsaved();
+            });
+
+            return card;
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // CREATE INPUT CARD
+        // ═══════════════════════════════════════════════════════════════
+
+        function createInputCard(feature) {
+            const card = document.createElement('div');
+            card.className = 'input-card';
+
+            card.innerHTML = `
+                <div class="feature-name">
+                    <i class="fas ${feature.icon}"></i>
+                    ${feature.name}
+                </div>
+                <div class="feature-description" style="margin-bottom: 14px;">${feature.desc}</div>
+                <input type="text" data-key="${feature.key}" 
+                       value="${configCache[feature.key] !== undefined ? configCache[feature.key] : ''}" 
+                       placeholder="${feature.placeholder || ''}">
+            `;
+
+            card.querySelector('input').addEventListener('input', (e) => {
+                const key = e.target.dataset.key;
+                let val = e.target.value;
+
+                // Auto-convert numeric fields
+                if (['adFrequency', 'referralTrialDays', 'redeemTrialDays', 'maxRedeemsPerCode'].includes(key)) {
+                    const numVal = parseInt(val);
+                    configCache[key] = isNaN(numVal) ? val : numVal;
+                } else {
+                    configCache[key] = val;
+                }
+                markUnsaved();
+            });
+
+            return card;
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // 🆕 REFERRAL TRACKING — Load & Display
+        // ═══════════════════════════════════════════════════════════════
+
+        async function loadReferralData() {
+            const statsContainer = document.getElementById('referralStats');
+            const tableContainer = document.getElementById('referralTable');
+
+            try {
+                const referralsRef = collection(db, 'referrals');
+                const q = query(referralsRef, orderBy('totalRedeems', 'desc'), limit(50));
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    statsContainer.innerHTML = '';
+                    tableContainer.innerHTML = `
+                        <div class="referral-table-container">
+                            <div class="empty-state">
+                                <i class="fas fa-users"></i>
+                                <p>এখনো কোনো referral data নেই</p>
+                                <p style="font-size: 12px; margin-top: 8px;">Users app ব্যবহার শুরু করলে এখানে দেখাবে</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Calculate stats
+                let totalUsers = 0;
+                let totalRedeems = 0;
+                let activeReferrers = 0;
+
+                const rows = [];
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    totalUsers++;
+                    totalRedeems += (data.totalRedeems || 0);
+                    if ((data.totalRedeems || 0) > 0) activeReferrers++;
+
+                    rows.push({
+                        id: docSnap.id,
+                        code: data.myCode || 'N/A',
+                        totalRedeems: data.totalRedeems || 0,
+                        rewardsClaimed: data.rewardsClaimed || 0,
+                        hasRedeemed: data.hasRedeemedOthersCode || false,
+                        redeemedCode: data.redeemedCode || '',
+                        redeemedBy: data.redeemedBy || []
+                    });
+                });
+
+                // Render stats
+                statsContainer.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-number">${totalUsers}</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${totalRedeems}</div>
+                        <div class="stat-label">Total Redeems</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${activeReferrers}</div>
+                        <div class="stat-label">Active Referrers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${totalUsers > 0 ? Math.round((totalRedeems / totalUsers) * 100) : 0}%</div>
+                        <div class="stat-label">Referral Rate</div>
+                    </div>
+                `;
+
+                // Render table
+                let tableRows = '';
+                rows.forEach(row => {
+                    const redeemersStr = row.redeemedBy.length > 0 
+                        ? row.redeemedBy.slice(0, 3).join(', ') + (row.redeemedBy.length > 3 ? ` +${row.redeemedBy.length - 3} more` : '')
+                        : '—';
+
+                    tableRows += `
+                        <tr>
+                            <td><span class="code-badge">${row.code}</span></td>
+                            <td><span class="count-badge">${row.totalRedeems}</span></td>
+                            <td>${row.hasRedeemed ? `<span class="code-badge">${row.redeemedCode}</span>` : '—'}</td>
+                            <td style="font-size: 12px; color: var(--text-grey);">${redeemersStr}</td>
+                        </tr>
+                    `;
+                });
+
+                tableContainer.innerHTML = `
+                    <div class="referral-table-container">
+                        <div class="referral-table-header">
+                            <span class="referral-table-title">📊 Referral Details (Top 50)</span>
+                            <button class="btn-refresh" onclick="location.reload()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                        <table class="referral-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Redeems</th>
+                                    <th>Used Code</th>
+                                    <th>Redeemed By</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tableRows}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error('Error loading referral data:', error);
+                statsContainer.innerHTML = '';
+                tableContainer.innerHTML = `
+                    <div class="referral-table-container">
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>Referral data load করতে সমস্যা হয়েছে</p>
+                            <p style="font-size: 12px; margin-top: 8px;">${error.message}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // SAVE CONFIG
+        // ═══════════════════════════════════════════════════════════════
+
+        btnSave.addEventListener('click', async () => {
+            btnSave.disabled = true;
+            btnSave.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            try {
+                // Clean up numeric fields before saving
+                const numericKeys = ['adFrequency', 'referralTrialDays', 'redeemTrialDays', 'maxRedeemsPerCode'];
+                numericKeys.forEach(key => {
+                    if (configCache[key] !== undefined) {
+                        const val = parseInt(configCache[key]);
+                        if (!isNaN(val)) {
+                            configCache[key] = val;
+                        }
+                    }
+                });
+
+                await setDoc(doc(db, 'admin_controls', 'app_settings'), configCache, { merge: true });
+                
+                hasUnsavedChanges = false;
+                unsavedBadge.classList.remove('show');
+                showToast('✓ All changes saved to Firebase!', 'success');
+                
+            } catch (error) {
+                console.error('Save error:', error);
+                showToast('✗ Save failed: ' + error.message, 'error');
+            }
+
+            btnSave.disabled = false;
+            btnSave.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Save All Changes';
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // UTILITIES
+        // ═══════════════════════════════════════════════════════════════
+
+        function markUnsaved() {
+            hasUnsavedChanges = true;
+            unsavedBadge.classList.add('show');
+        }
+
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = 'toast toast-' + type;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3500);
+        }
+
+        window.addEventListener('beforeunload', (e) => {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+    </script>
+
+</body>
+</html>
